@@ -1,0 +1,23 @@
+---
+# Début du document YAML.
+- name: Install and start Apache on managed nodes # Nom lisible du playbook.
+  hosts: managed # Cible le groupe "managed" défini dans l'inventaire.
+  become: true # Exécute les tâches avec élévation de privilèges (sudo).
+  tasks: # Liste des tâches exécutées dans l'ordre.
+    - name: Install Apache package # Tâche 1: installer Apache.
+      ansible.builtin.apt: # Utilise le module apt pour gérer les paquets Debian/Ubuntu.
+        name: apache2 # Nom du paquet à installer.
+        state: present # Garantit que le paquet est installé.
+        update_cache: true # Met à jour le cache APT avant l'installation.
+
+    - name: Deploy Apache index page from template # Tâche 2: déployer une page HTML Jinja2.
+      ansible.builtin.template: # Utilise un template pour générer un fichier distant.
+        src: templates/index.html.j2 # Chemin source du template (relatif au dossier du playbook).
+        dest: /var/www/html/index.html # Chemin de destination sur la machine cible.
+        mode: "0644" # Permissions finales du fichier (lecture publique, écriture propriétaire).
+
+    - name: Ensure Apache service is enabled and started # Tâche 3: activer et démarrer le service Apache.
+      ansible.builtin.service: # Module de gestion des services systemd/init.
+        name: apache2 # Nom du service à piloter.
+        state: started # Démarre le service s'il est arrêté.
+        enabled: true # Active le service au démarrage de la machine.

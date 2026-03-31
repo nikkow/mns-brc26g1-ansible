@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apache - {{ inventory_hostname }}</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 2rem;
+      line-height: 1.5;
+    }
+    .card {
+      max-width: 720px;
+      padding: 1.5rem;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+    h1 { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Page déployée par Ansible</h1>
+    <p><strong>Hostname :</strong> {{ ansible_facts.get('hostname', inventory_hostname) }}</p>
+    <p><strong>Memoire disponible :</strong> {{ ansible_facts.get('memfree_mb', ansible_facts.get('memory_mb', {}).get('real', {}).get('free', 'N/A')) }} MB</p>
+  </div>
+</body>
+</html>
